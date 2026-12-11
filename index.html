@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moolyn Açaíteria</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;scroll-behavior:smooth}
+
+:root{
+--roxo:#850044;
+--rosa:#c00065;
+--pink:#ed1680;
+--amarelo:#ffcc00;
+--escuro:#35001e;
+}
+
+body{background:#fff;color:#29202a;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:0;font-family:inherit}
+
+header{
+position:fixed;top:0;left:0;width:100%;z-index:1000;
+padding:15px 7%;display:flex;align-items:center;
+justify-content:space-between;background:#690035f5;
+backdrop-filter:blur(12px)
+}
+
+.logo{color:white;font-size:28px;font-weight:900;font-style:italic}
+.logo span{color:var(--amarelo)}
+nav{display:flex;gap:25px}
+nav a{color:white;font-size:13px;font-weight:500;transition:.3s}
+nav a:hover{color:var(--amarelo)}
+
+.btn{
+display:inline-block;background:var(--amarelo);
+color:#5b0030;padding:13px 27px;border-radius:30px;
+font-size:13px;font-weight:800;transition:.3s;
+box-shadow:0 5px 20px #0002
+}
+.btn:hover{transform:translateY(-4px) scale(1.04)}
+
+.menu{display:none;background:none;color:white;font-size:28px}
+
+/* BANNER */
+
+.hero{
+min-height:650px;padding:145px 8% 70px;
+background:linear-gradient(100deg,#650035f5,#a00057d9);
+display:flex;align-items:center;justify-content:space-between;
+position:relative;overflow:hidden
+}
+
+.hero:before{
+content:"";position:absolute;width:450px;height:450px;
+background:#ed1680;opacity:.2;border-radius:50%;
+filter:blur(90px);right:10%
+}
+
+.hero-content{position:relative;z-index:2;max-width:550px;animation:entrar 1s}
+.hero-content small{color:var(--amarelo);font-weight:800;letter-spacing:4px}
+.hero h1{color:white;font-size:clamp(48px,7vw,85px);line-height:1.05;font-weight:900;margin:18px 0}
+.hero h1 span{color:var(--amarelo)}
+.hero p{color:#ffe9f4;font-size:16px;margin-bottom:30px}
+
+.hero-image{
+position:relative;z-index:2;width:45%;max-width:570px;
+animation:flutuar 4s ease-in-out infinite;
+filter:drop-shadow(0 20px 25px #25001470)
+}
+.hero-image img{width:100%;border-radius:25px}
+
+@keyframes entrar{
+from{opacity:0;transform:translateY(45px)}
+to{opacity:1;transform:translateY(0)}
+}
+@keyframes flutuar{
+0%,100%{transform:translateY(0) rotate(-2deg)}
+50%{transform:translateY(-15px) rotate(2deg)}
+}
+
+/* SEÇÕES */
+
+section{padding:85px 8%}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title small{color:var(--pink);font-weight:800;letter-spacing:3px}
+.section-title h2{font-size:36px;color:var(--roxo);font-weight:900}
+.section-title p{color:#777;font-size:14px;margin-top:8px}
+
+/* CARDÁPIO */
+
+.products{
+display:grid;grid-template-columns:repeat(4,1fr);gap:25px
+}
+
+.product{
+background:white;border-radius:20px;overflow:hidden;
+box-shadow:0 5px 25px #50002b12;
+transition:.4s;border:1px solid #f4e7ef
+}
+.product:hover{transform:translateY(-12px);box-shadow:0 15px 35px #85004425}
+
+.product img{
+width:100%;height:220px;object-fit:cover;transition:.5s
+}
+.product:hover img{transform:scale(1.08)}
+
+.product-info{padding:20px}
+.product-info h3{color:var(--roxo);font-size:18px}
+.product-info p{color:#777;font-size:12px;margin:8px 0 15px;min-height:36px}
+.price{color:var(--pink);font-size:23px;font-weight:900}
+
+.add{
+width:100%;margin-top:15px;background:var(--roxo);
+color:white;padding:12px;border-radius:12px;font-weight:700;
+transition:.3s
+}
+.add:hover{background:var(--pink);transform:scale(1.02)}
+
+/* PROMOÇÃO */
+
+.promo{
+background:linear-gradient(120deg,#74003c,#bd0064);
+color:white;display:flex;align-items:center;
+justify-content:space-between;gap:40px;
+border-radius:30px;margin:30px 5%;padding:55px 7%
+}
+.promo-content{max-width:500px}
+.promo h2{font-size:38px;font-weight:900}
+.promo h2 span{color:var(--amarelo)}
+.promo p{margin:15px 0 25px;color:#ffe5f1}
+.promo img{
+width:40%;max-height:330px;object-fit:cover;
+border-radius:25px;animation:flutuar 4s infinite
+}
+
+/* MONTE SEU AÇAÍ */
+
+.builder{background:#fff7fb}
+
+.builder-container{
+display:grid;grid-template-columns:1fr 1fr;gap:40px;
+align-items:center
+}
+.builder-image img{
+width:100%;border-radius:25px;
+box-shadow:0 15px 40px #85004420
+}
+.builder-content{
+background:white;padding:35px;border-radius:25px;
+box-shadow:0 10px 40px #85004412
+}
+.builder-content h3{font-size:26px;color:var(--roxo);margin-bottom:10px}
+.builder-content p{color:#777;font-size:13px;margin-bottom:20px}
+
+.builder-options{
+display:grid;grid-template-columns:1fr 1fr;gap:12px
+}
+.option{
+padding:13px;border:2px solid #f2dce9;
+border-radius:12px;cursor:pointer;font-size:13px;
+transition:.3s
+}
+.option:hover{border-color:var(--pink);background:#fff0f7}
+.option input{accent-color:var(--pink);margin-right:5px}
+
+.builder-total{
+margin:20px 0;font-size:22px;
+color:var(--pink);font-weight:900
+}
+
+/* AVALIAÇÕES */
+
+.reviews{
+display:grid;grid-template-columns:repeat(3,1fr);gap:22px
+}
+.review{
+background:#fff8fb;padding:28px;border-radius:20px;
+border:1px solid #f4e0ec;transition:.3s
+}
+.review:hover{transform:translateY(-8px)}
+.stars{color:#ffb900;font-size:20px;margin-bottom:15px}
+.review p{color:#666;font-size:13px;line-height:1.8}
+.review h4{color:var(--roxo);margin-top:20px}
+
+/* LOCALIZAÇÃO */
+
+.location{background:#fff5fa;text-align:center}
+.location h2{color:var(--roxo);font-size:32px}
+.location p{margin:12px;color:#666}
+
+/* CARRINHO */
+
+.cart-button{
+position:fixed;bottom:95px;right:25px;
+background:var(--amarelo);color:var(--escuro);
+padding:17px 22px;border-radius:50px;font-weight:900;
+box-shadow:0 5px 25px #0003;z-index:1001
+}
+.cart-count{
+background:var(--pink);color:white;
+padding:3px 8px;border-radius:50%;font-size:11px
+}
+
+.whatsapp{
+position:fixed;bottom:25px;right:25px;
+width:60px;height:60px;background:#25d366;
+border-radius:50%;display:flex;align-items:center;
+justify-content:center;color:white;font-size:29px;
+z-index:1001;box-shadow:0 5px 20px #0003;
+transition:.3s
+}
+.whatsapp:hover{transform:scale(1.13)}
+
+/* RODAPÉ */
+
+footer{
+background:#35001e;color:white;text-align:center;padding:40px 20px
+}
+footer h2{font-size:27px;margin-bottom:10px}
+footer span{color:var(--amarelo)}
+footer p{color:#e5bfd2;font-size:12px;margin-top:10px}
+
+/* ANIMAÇÕES */
+
+.reveal{
+opacity:0;transform:translateY(40px);
+transition:.8s ease
+}
+.reveal.active{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVIDADE */
+
+@media(max-width:900px){
+.products{grid-template-columns:repeat(2,1fr)}
+.hero{min-height:600px}
+}
+
+@media(max-width:650px){
+header{padding:15px 5%}
+nav{
+display:none;position:absolute;top:65px;left:0;width:100%;
+background:#650035;flex-direction:column;padding:25px;gap:22px
+}
+nav.show{display:flex}
+.menu{display:block}
+header>.btn{display:none}
+
+.hero{
+flex-direction:column;text-align:center;padding:140px 6% 60px
+}
+.hero-image{width:100%;max-width:400px;margin-top:35px}
+.hero h1{font-size:49px}
+
+section{padding:65px 5%}
+.section-title h2{font-size:28px}
+
+.products{grid-template-columns:1fr 1fr;gap:12px}
+.product img{height:155px}
+.product-info{padding:13px}
+.product-info h3{font-size:14px}
+.product-info p{font-size:11px}
+.price{font-size:19px}
+
+.promo{
+flex-direction:column;text-align:center;
+margin:15px 3%;padding:35px 20px
+}
+.promo h2{font-size:29px}
+.promo img{width:100%}
+
+.builder-container{grid-template-columns:1fr}
+.reviews{grid-template-columns:1fr}
+.builder-content{padding:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="#" class="logo">Moolyn<span>.</span></a>
+
+<nav id="nav">
+<a href="#inicio">Início</a>
+<a href="#combos">Cardápio</a>
+<a href="#promocoes">Promoções</a>
+<a href="#monte">Monte seu Açaí</a>
+<a href="#avaliacoes">Avaliações</a>
+<a href="#contato">Contato</a>
+</nav>
+
+<a class="btn" href="#combos">Fazer pedido</a>
+<button class="menu" onclick="document.getElementById('nav').classList.toggle('show')">☰</button>
+</header>
+
+<!-- BANNER -->
+
+<section class="hero" id="inicio">
+
+<div class="hero-content">
+<small>MOOLYN AÇAÍTERIA</small>
+<h1>JÁ TOMOU <span>SEU AÇAÍ HOJE?</span></h1>
+<p>Uma explosão de sabor em cada colherada! Escolha seu favorito e aproveite.</p>
+<a href="#combos" class="btn">EXPERIMENTAR AGORA →</a>
+</div>
+
+<div class="hero-image">
+<img src="https://paiakan.com.br/assets/hero-acai-Drh8HLdF.jpg" alt="Tigela de açaí com banana, morango e granola">
+</div>
+
+</section>
+
+<!-- COMBOS -->
+
+<section id="combos">
+
+<div class="section-title reveal">
+<small>ESCOLHA SEU FAVORITO</small>
+<h2>NOSSOS COMBOS</h2>
+<p>O verdadeiro sabor do açaí preparado para você.</p>
+</div>
+
+<div class="products">
+
+<div class="product reveal">
+<img src="https://www.acai.website/img/gallery/img1b.webp" alt="Açaí tradicional com granola">
+<div class="product-info">
+<h3>Combo Tradicional</h3>
+<p>Açaí cremoso com banana e granola.</p>
+<div class="price">R$ 15,00</div>
+<button class="add" onclick="addCart('Combo Tradicional',15)">Adicionar +</button>
+</div>
+</div>
+
+<div class="product reveal">
+<img src="https://hqdavida.com.br/storage/2025/06/acai-na-tigela-cremoso-e-energetico.png" alt="Açaí com morango e banana">
+<div class="product-info">
+<h3>Combo Especial</h3>
+<p>Açaí, morango, banana e granola.</p>
+<div class="price">R$ 19,90</div>
+<button class="add" onclick="addCart('Combo Especial',19.90)">Adicionar +</button>
+</div>
+</div>
+
+<div class="product reveal">
+<img src="https://acaibrasilvn.com/assets/menu-tradicional.webp" alt="Açaí com leite condensado">
+<div class="product-info">
+<h3>Combo Gourmet</h3>
+<p>Açaí com frutas, granola e leite condensado.</p>
+<div class="price">R$ 24,90</div>
+<button class="add" onclick="addCart('Combo Gourmet',24.90)">Adicionar +</button>
+</div>
+</div>
+
+<div class="product reveal">
+<img src="https://pidowaqsmggesmzhcijo.supabase.co/storage/v1/object/public/site-images/receita_acai_caseiro.jpg?v=1778259823" alt="Açaí especial com frutas">
+<div class="product-info">
+<h3>Combo Premium</h3>
+<p>Açaí especial com vários acompanhamentos.</p>
+<div class="price">R$ 29,90</div>
+<button class="add" onclick="addCart('Combo Premium',29.90)">Adicionar +</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- PROMOÇÕES -->
+
+<div class="promo reveal" id="promocoes">
+
+<div class="promo-content">
+<small>OFERTAS ESPECIAIS</small>
+<h2>SEU MOMENTO <span>MAIS GOSTOSO!</span></h2>
+<p>Experimente nossas combinações especiais de açaí. Muito sabor em cada pedido!</p>
+<a href="#combos" class="btn">VER CARDÁPIO</a>
+</div>
+
+<img src="https://www.acai.website/img/gallery/img1b.webp" alt="Açaí com morango, banana e granola">
+
+</div>
+
+<!-- MONTE SEU AÇAÍ -->
+
+<section class="builder" id="monte">
+
+<div class="section-title reveal">
+<small>VOCÊ ESCOLHE!</small>
+<h2>MONTE SEU AÇAÍ</h2>
+<p>Crie uma combinação do seu jeito.</p>
+</div>
+
+<div class="builder-container">
+
+<div class="builder-image reveal">
+<img src="https://paiakan.com.br/assets/hero-acai-Drh8HLdF.jpg" alt="Açaí cremoso com acompanhamentos">
+</div>
+
+<div class="builder-content reveal">
+
+<h3>Seu açaí, suas regras!</h3>
+<p>Escolha seus acompanhamentos favoritos.</p>
+
+<div class="builder-options" id="options">
+
+<label class="option"><input type="checkbox" value="2" data-name="Leite condensado">Leite condensado</label>
+<label class="option"><input type="checkbox" value="3" data-name="Nutella">Nutella</label>
+<label class="option"><input type="checkbox" value="2" data-name="Morango">Morango</label>
+<label class="option"><input type="checkbox" value="2" data-name="Banana">Banana</label>
+<label class="option"><input type="checkbox" value="3" data-name="Leite em pó">Leite em pó</label>
+<label class="option"><input type="checkbox" value="2" data-name="Granola">Granola</label>
+<label class="option"><input type="checkbox" value="3" data-name="Paçoca">Paçoca</label>
+<label class="option"><input type="checkbox" value="3" data-name="Chocolate">Chocolate</label>
+
+</div>
+
+<div class="builder-total">
+Total: R$ <span id="builderPrice">15,00</span>
+</div>
+
+<button class="add" onclick="addCustom()">ADICIONAR AO PEDIDO →</button>
+
+</div>
+</div>
+</section>
+
+<!-- DEPOIMENTOS -->
+
+<section id="avaliacoes">
+
+<div class="section-title reveal">
+<small>QUEM EXPERIMENTA AMA!</small>
+<h2>O QUE DIZEM SOBRE NÓS</h2>
+<p>Carinho e sabor em cada pedido.</p>
+</div>
+
+<div class="reviews">
+
+<div class="review reveal">
+<div class="stars">★★★★★</div>
+<p>"Açaí delicioso e muito bem preparado! Os acompanhamentos fazem toda a diferença. Recomendo!"</p>
+<h4>Cliente Moolyn</h4>
+</div>
+
+<div class="review reveal">
+<div class="stars">★★★★★</div>
+<p>"Adorei a qualidade dos produtos e o atendimento. Tudo muito gostoso e bem caprichado!"</p>
+<h4>Cliente Moolyn</h4>
+</div>
+
+<div class="review reveal">
+<div class="stars">★★★★★</div>
+<p>"Muito bom! Açaí cremoso, várias opções de complementos e entrega super prática."</p>
+<h4>Cliente Moolyn</h4>
+</div>
+
+</div>
+</section>
+
+<!-- CONTATO -->
+
+<section class="location" id="contato">
+
+<div class="section-title">
+<small>VENHA NOS CONHECER</small>
+<h2>MOOLYN AÇAÍTERIA</h2>
+</div>
+
+<p>📍 Av. Vitória, 333 - Jardim Pinheiros</p>
+<p>São Bernardo do Campo - SP, CEP 09854-740</p>
+<p>📞 (11) 96810-1788</p>
+
+<a class="btn" href="https://www.google.com/maps/search/?api=1&query=Av.+Vitória+333+Jardim+Pinheiros+São+Bernardo+do+Campo+SP" target="_blank">COMO CHEGAR →</a>
+
+</section>
+
+<!-- CARRINHO -->
+
+<button class="cart-button" onclick="finishOrder()">
+🛒 Pedido <span class="cart-count" id="count">0</span>
+</button>
+
+<a class="whatsapp" href="https://wa.me/5511968101788" target="_blank" aria-label="WhatsApp">
+☎
+</a>
+
+<footer>
+<h2>Moolyn<span>.</span> Açaíteria</h2>
+<p>O sabor que transforma seu dia!</p>
+<p>© 2026 Moolyn Açaíteria - Todos os direitos reservados.</p>
+</footer>
+
+<script>
+
+// MENU MOBILE
+
+document.querySelectorAll('nav a').forEach(link=>{
+link.addEventListener('click',()=>{
+document.getElementById('nav').classList.remove('show');
+});
+});
+
+// ANIMAÇÕES AO ROLAR
+
+const observer = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('active');
+}
+});
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+observer.observe(el);
+});
+
+// CARRINHO
+
+let cart=[];
+
+function addCart(name,price){
+cart.push({name,price});
+updateCart();
+alert(name+" adicionado ao seu pedido!");
+}
+
+function updateCart(){
+document.getElementById('count').innerText=cart.length;
+}
+
+// PERSONALIZAÇÃO
+
+const checkboxes=document.querySelectorAll('#options input');
+
+checkboxes.forEach(item=>{
+item.addEventListener('change',updateBuilder);
+});
+
+function updateBuilder(){
+
+let total=15;
+
+checkboxes.forEach(item=>{
+if(item.checked){
+total+=Number(item.value);
+}
+});
+
+document.getElementById('builderPrice').innerText=
+total.toFixed(2).replace('.',',');
+}
+
+function addCustom(){
+
+let extras=[];
+let total=15;
+
+checkboxes.forEach(item=>{
+if(item.checked){
+extras.push(item.dataset.name);
+total+=Number(item.value);
+}
+});
+
+let name='Açaí personalizado';
+
+if(extras.length>0){
+name+=' ('+extras.join(', ')+')';
+}
+
+cart.push({name,price:total});
+updateCart();
+
+alert('Seu açaí personalizado foi adicionado!');
+}
+
+// FINALIZAR PEDIDO
+
+function finishOrder(){
+
+if(cart.length===0){
+alert('Seu carrinho está vazio! Escolha seu açaí primeiro.');
+return;
+}
+
+let total=cart.reduce((sum,item)=>sum+item.price,0);
+
+let message='Olá! Gostaria de fazer um pedido na Moolyn Açaíteria! 🍇\n\n';
+
+cart.forEach((item,index)=>{
+message+=`${index+1}. ${item.name} - R$ ${item.price.toFixed(2).replace('.',',')}\n`;
+});
+
+message+=`\n*TOTAL: R$ ${total.toFixed(2).replace('.',',')}*`;
+message+='\n\nComo faço para finalizar meu pedido?';
+
+let url='https://wa.me/5511968101788?text='+encodeURIComponent(message);
+
+window.open(url,'_blank');
+}
+
+</script>
+
+</body>
+</html>
